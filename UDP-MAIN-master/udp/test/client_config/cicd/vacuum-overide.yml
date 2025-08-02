@@ -1,0 +1,52 @@
+trigger: none
+
+parameters:
+- name: db_name
+  displayName: DB Name
+  type: string
+
+- name: table_names
+  displayName: Table Names
+  type: string
+
+- name: retention_days_interval
+  displayName: Retention Days Interval
+  type: string
+
+- name: cluster_name
+  displayName: Cluster Name
+  type: string
+
+- name: tag
+  displayName: GitHub Tag
+  type: string
+
+- name: app_name
+  displayName: App Name
+  type: string
+
+- name: mode
+  displayName: Mode
+  type: string
+  values:
+  - DEV
+  - UAT
+  - PROD
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+
+stages:
+  - template: client/client-vacuum-override.yml@devOps
+    parameters:
+      db_name: ${{ parameters.db_name }}
+      table_names: ${{ parameters.table_names }}
+      retention_days_interval: ${{ parameters.retention_days_interval }}
+      cluster_name: ${{ parameters.cluster_name }}
+      app_name: ${{ parameters.app_name }}
+      mode: ${{ parameters.mode }}

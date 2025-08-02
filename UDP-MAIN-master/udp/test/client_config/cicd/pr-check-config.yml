@@ -1,0 +1,15 @@
+parameters:
+- name: tag
+  displayName: GitHub Tag
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+
+stages:
+  - template: unit-test/config-pr-check.yml@devOps

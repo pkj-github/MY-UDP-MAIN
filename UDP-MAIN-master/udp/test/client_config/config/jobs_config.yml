@@ -1,0 +1,291 @@
+jobs:
+  - name: UDP-TABLE-OPTIMIZE-JOB
+    task_group: TABLE-OPTIMIZE-TASK
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    schedule:
+      quartz_cron_expression: 0 0 9 ? * Sun#2
+      timezone_id: Asia/Kolkata
+      pause_status: UNPAUSED
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 18000
+    max_concurrent_runs: 1
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: GLOBAL
+    format: MULTI_TASK
+    job_props:
+      db_name: "cdm"
+      table_names: "ALL"
+      is_weekday: False
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      dynamic_job_param: True
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      pyyaml==6.0.2: pypi
+    job_cluster_config:
+      node_type_id: Standard_E4ds_v4
+      autoscale:
+        min_workers: 1
+        max_workers: 8
+
+  - name: CDM-BIGEU-QC-VALIDATION
+    task_group: CDM-QC-TASKS
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    schedule:
+      quartz_cron_expression: 26 0 8 * * ?
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 6000
+    max_concurrent_runs: 3
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: BIGEU
+    format: MULTI_TASK
+    job_props:
+      checklist_path: "dbfs:/FileStore/UDP/App_Deploy_Files/auto-qc/QCChecklist.csv"
+      log_table_path: "dbfs:/FileStore/Target_Tables/auto-qc/QC_RESULTS"
+      run_group: BIGEU
+      market_name: ""
+      brand_name: ALL
+      run_qc: Y
+      table_name: ALL
+      config_group: ""
+      job_name: ""
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      dynamic_job_param: True
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      "AutoQC-1.3.8-py3-none-any.whl": whl
+      pyyaml==6.0.2: pypi
+    job_cluster_config:
+      node_type_id: Standard_E8ds_v4
+      autoscale:
+        min_workers: 2
+        max_workers: 8
+
+  - name: CDM-LATAM-QC-VALIDATION
+    task_group: CDM-QC-TASKS
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    schedule:
+      quartz_cron_expression: 26 0 8 * * ?
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 6000
+    max_concurrent_runs: 3
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: LATAM
+    format: MULTI_TASK
+    job_props:
+      checklist_path: "dbfs:/FileStore/UDP/App_Deploy_Files/auto-qc/QCChecklist.csv"
+      log_table_path: "dbfs:/FileStore/Target_Tables/auto-qc/QC_RESULTS"
+      run_group: LATAM
+      market_name: ""
+      brand_name: ALL
+      run_qc: Y
+      table_name: ALL
+      config_group: ""
+      job_name: ""
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      dynamic_job_param: True
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      "AutoQC-1.3.8-py3-none-any.whl": whl
+      pyyaml==6.0.2: pypi
+    job_cluster_config:
+      node_type_id: Standard_E8ds_v4
+      autoscale:
+        min_workers: 2
+        max_workers: 8
+
+  - name: CDM-REGION-INGESTION-GBR-JOB
+    task_group: CDM-REGION-PORTAL-INGESTION
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 18000
+    schedule:
+      quartz_cron_expression: 26 0 8 * * ?
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    max_concurrent_runs: 1
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: GBR
+    format: MULTI_TASK
+    job_props:
+      GPRM_REGION: BIGEU
+      GPRM_CC: GB
+      GPRM_MARKET: GBR
+      GPRM_COUNRTY_NAME: United Kingdom
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      etl_notebook_path: "/Workspace/Shared/udp/{version}/notebooks/RUN-ETL"
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      cdm-2.1.4-py3-none-any.whl: whl
+      pyyaml==6.0.2: pypi
+    job_cluster_config:
+      spark_version: "15.4.x-scala2.12"
+      node_type_id: Standard_E16ds_v4
+      driver_node_type_id: Standard_E16ds_v4
+      autoscale:
+        min_workers: 2
+        max_workers: 8
+
+  - name: CDM-REGION-INGESTION-BRA-JOB
+    task_group: CDM-REGION-PORTAL-INGESTION
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 18000
+    schedule:
+      quartz_cron_expression: 26 0 8 * * ?
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    max_concurrent_runs: 1
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: BRA
+    format: MULTI_TASK
+    job_props:
+      GPRM_REGION: LATAM
+      GPRM_CC: BR
+      GPRM_MARKET: BRA
+      GPRM_COUNRTY_NAME: Brazil
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      etl_notebook_path: "/Workspace/Shared/udp/{version}/notebooks/RUN-ETL"
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      cdm-2.1.4-py3-none-any.whl: whl
+      pyyaml==6.0.2: pypi
+    dependent_jobs:
+      - CDM-LATAM-QC-VALIDATION
+    job_cluster_config:
+      node_type_id: Standard_E8ds_v4
+      driver_node_type_id: Standard_E4ds_v4
+      autoscale:
+        min_workers: 1
+        max_workers: 4
+
+  - name: CDM-REGION-INGESTION-DEU-JOB
+    task_group: CDM-REGION-PORTAL-INGESTION
+    is_active: true
+    job_type: db_etl_job
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+      "on_duration_warning_threshold_exceeded":
+        - anuj.8.shishu@gsk.com
+    timeout_seconds: 0
+    health:
+      rules:
+        - metric: RUN_DURATION_SECONDS
+          op: GREATER_THAN
+          value: 18000
+    schedule:
+      quartz_cron_expression: 26 0 8 * * ?
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    max_concurrent_runs: 1
+    job_clusters:
+      template: shared_job_cluster
+    tags:
+      run_group: DEU
+    format: MULTI_TASK
+    job_props:
+      GPRM_REGION: BIGEU
+      GPRM_CC: DE
+      GPRM_MARKET: DEU
+      GPRM_COUNRTY_NAME: Germany
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+      etl_notebook_path: "/Workspace/Shared/udp/{version}/notebooks/RUN-ETL"
+    dependent_libraries:
+      "{name}-{version}-{python_version}-{abi}-{platform}.whl": whl
+      cdm-2.1.4-py3-none-any.whl: whl
+      pyyaml==6.0.2: pypi
+    job_cluster_config:
+      spark_version: "13.3.x-scala2.12"
+      node_type_id: Standard_E8ds_v4
+      driver_node_type_id: Standard_E8ds_v4
+      autoscale:
+        min_workers: 2
+        max_workers: 6
+
+  - name: CDM-REGION-ORCH-JOB
+    task_group: REGION-INGESTION
+    is_active: true
+    job_type: orchestration
+    timeout_seconds: 0
+    email_notifications:
+      "on_failure":
+        - anuj.8.shishu@gsk.com
+    schedule:
+      quartz_cron_expression: 0 0 9 ? * Sun#2
+      timezone_id: Asia/Kolkata
+      pause_status: PAUSED
+    max_concurrent_runs: 1
+    job_params:
+      app_path: "/Workspace/Shared/udp/products/{app_name}/{mode}"
+    tags:
+      run_group: CDM

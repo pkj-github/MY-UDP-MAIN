@@ -1,0 +1,8 @@
+name: "udp"
+short_name: "udp-v{version}"
+long_name: "udp-v{version}"
+description: "This is an light weight framework which helps to Industrialize use cases using DAG based automation solution."
+version: 3.2.1
+python_version: "py3"
+abi: "none"
+platform: "any"

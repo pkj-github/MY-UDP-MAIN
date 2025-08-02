@@ -1,0 +1,8 @@
+name: "cdm"
+short_name: "udp-client-v{version}"
+long_name: "udp-client-v{version}"
+description: "This is an light weight framework which helps to Industrialize use cases using DAG based automation solution"
+version: 2.1.4
+python_version: "py3"
+abi: "none"
+platform: "any"

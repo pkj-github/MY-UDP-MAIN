@@ -1,0 +1,60 @@
+trigger: none
+
+parameters:
+- name: udp_version
+  displayName: UDP Version
+  type: string
+
+- name: tag
+  displayName: Github Tag
+  type: string
+
+- name: mode
+  displayName: Environment
+  type: string
+  values:
+  - DEV
+  - UAT
+  - PROD
+
+- name: app_name
+  displayName: App Name
+  type: string
+
+- name: job_name
+  displayName: Job Name
+  type: string
+
+- name: cluster_name
+  displayName: Cluster Name
+  type: string
+
+- name: permission_required
+  displayName: Permission Required
+  type: string
+  values:
+    - CAN_VIEW
+    - CAN_MANAGE_RUN
+
+- name: user_group
+  displayName: User Group
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+
+stages:
+  - template: client/client-set-job-permission.yml@devOps
+    parameters:
+      udp_version: ${{ parameters.udp_version }}
+      mode: ${{ parameters.mode }}
+      app_name: ${{ parameters.app_name }}
+      job: ${{ parameters.job_name }}
+      permission_required: ${{ parameters.permission_required }}
+      user_group: ${{ parameters.user_group }}
+      cluster_name: ${{ parameters.cluster_name }}

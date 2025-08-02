@@ -1,0 +1,70 @@
+clusters_default:
+  - shared_job_cluster: {
+    cluster_name: "ADB-JOB-{udp_job_name}",
+    spark_version: "13.3.x-scala2.12",
+    spark_conf: {
+      spark.databricks.delta.preview.enabled: "true"
+    },
+    azure_attributes: {
+      first_on_demand: 1,
+      availability: "ON_DEMAND_AZURE",
+      spot_bid_max_price: -1
+    },
+    node_type_id: "Standard_E20ds_v4",
+    driver_node_type_id: "Standard_E20ds_v4",
+    enable_elastic_disk: true,
+    data_security_mode: "USER_ISOLATION",
+    runtime_engine: "STANDARD",
+    autoscale: {
+      min_workers: 1,
+      max_workers: 8
+    },
+    custom_tags: {}
+  }
+
+jobs_default:
+  - db_etl_job: {
+      name: "ADB-ETL-{app_name}",
+      email_notifications: {
+        "no_alert_for_skipped_runs": false
+      },
+      timeout_seconds: 0,
+      schedule: {},
+      edit_mode: "UI_LOCKED",
+      max_concurrent_runs: 1,
+      tags: {
+       udp_prefix: "{short_name}",
+       udp_config_group: "{task_group}",
+       udp_version: "{version}"
+      }
+  }
+  - orchestration: {
+     email_notifications: {
+       "no_alert_for_skipped_runs": false
+     },
+     timeout_seconds: 0,
+     schedule: {},
+     edit_mode: "UI_LOCKED",
+     max_concurrent_runs: 1,
+     tags: {
+       udp_prefix: "{short_name}",
+       udp_config_group: "{task_group}",
+       udp_version: "{version}"
+     }
+   }
+
+tasks_default:
+  - notebook_task:
+      max_retries: 1
+      min_retry_interval_millis: 0
+      retry_on_timeout: false
+      timeout_seconds: 0
+      email_notifications: {}
+  - run_job_task:
+      timeout_seconds: 0
+      email_notifications: {}
+      run_if: "ALL_SUCCESS"
+  - condition_task:
+      "run_if": "ALL_SUCCESS"
+      timeout_seconds: 0
+      email_notifications: {}

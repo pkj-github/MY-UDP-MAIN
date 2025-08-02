@@ -1,0 +1,67 @@
+clusters_template:
+ - shared_job_cluster: {
+    job_cluster_key: "{cluster_name}",
+    new_cluster: {
+      spark_version: "{spark_version}",
+      spark_conf: "{spark_conf}",
+      azure_attributes: "{azure_attributes}",
+      node_type_id: "{node_type_id}",
+      driver_node_type_id: "{driver_node_type_id}",
+      enable_elastic_disk: "{enable_elastic_disk}",
+      data_security_mode: "{data_security_mode}",
+      runtime_engine: "{runtime_engine}",
+      autoscale: "{autoscale}",
+      custom_tags: "{custom_tags}"
+    }
+ }
+
+jobs_template:
+  - db_etl_job:
+     name: "{name}"
+     email_notifications: "{email_notifications}"
+     timeout_seconds: "{timeout_seconds}"
+     schedule: "{schedule}"
+     trigger: "{}"
+     edit_mode: "{edit_mode}"
+     max_concurrent_runs: "{max_concurrent_runs}"
+     tasks: "{tasks}"
+     job_clusters: "{job_clusters}"
+     tags: "{tags}"
+  - orchestration:
+      name: "{name}"
+      email_notifications: "{email_notifications}"
+      timeout_seconds: "{timeout_seconds}"
+      schedule: "{schedule}"
+      trigger: "{}"
+      edit_mode: "{edit_mode}"
+      max_concurrent_runs: "{max_concurrent_runs}"
+      tasks: "{tasks}"
+      tags: "{tags}"
+
+tasks_template:
+  - notebook_task:
+     task_key: "{task_name}"
+     depends_on: "{depends_on}"
+     notebook_task:
+       notebook_path: "{notebook_path}"
+       base_parameters: "{base_parameters}"
+       source: "WORKSPACE"
+     job_cluster_key: "{cluster_name}"
+     max_retries: "{max_retries}"
+     min_retry_interval_millis: "{min_retry_interval_millis}"
+     retry_on_timeout: "{retry_on_timeout}"
+     timeout_seconds: "{timeout_seconds}"
+     email_notifications: "{email_notifications}"
+  - run_job_task:
+      task_key: "{task_name}"
+      depends_on: "{depends_on}"
+      run_if: "{run_if}"
+      timeout_seconds: "{timeout_seconds}"
+      email_notifications: "{email_notifications}"
+  - condition_task:
+      task_key: "{task_name}"
+      depends_on: "{depends_on}"
+      run_if: "{run_if}"
+      timeout_seconds: "{timeout_seconds}"
+      email_notifications: "{email_notifications}"
+

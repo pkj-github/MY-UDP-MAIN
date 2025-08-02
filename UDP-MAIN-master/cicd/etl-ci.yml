@@ -1,0 +1,22 @@
+trigger: none
+
+parameters:
+- name: feed_name
+  displayName: Feed Name
+  type: string
+
+- name: tag
+  displayName: Github Tag
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+stages:
+  - template: udp/cd-pipeline.yml@devOps
+    parameters:
+      feed_name: ${{ parameters.feed_name }}

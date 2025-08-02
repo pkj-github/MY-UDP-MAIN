@@ -1,0 +1,279 @@
+schema: [
+  {
+    "column_order": 1,
+    "column_name": "account_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "int",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 2,
+    "column_name": "source_account_aid",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 3,
+    "column_name": "rx_account_veeva_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 4,
+    "column_name": "name",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 5,
+    "column_name": "salutation",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 6,
+    "column_name": "record_type",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 7,
+    "column_name": "country_code",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 8,
+    "column_name": "gender",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 9,
+    "column_name": "account_is_person_ind",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 10,
+    "column_name": "medical_education_number",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 11,
+    "column_name": "person_title",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 12,
+    "column_name": "person_email",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 13,
+    "column_name": "primary_parent_account",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 14,
+    "column_name": "specialty_1",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 15,
+    "column_name": "specialty_2",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 16,
+    "column_name": "rx_hcp_account_type",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 17,
+    "column_name": "rx_status",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 18,
+    "column_name": "customer_master_status",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 19,
+    "column_name": "rx_gigya_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 20,
+    "column_name": "core_gsk_se_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 21,
+    "column_name": "orgunit",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 22,
+    "column_name": "core_gsk_mdm_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 23,
+    "column_name": "deleted_ind",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 24,
+    "column_name": "rx_eu5_gsk_nano_brick",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 25,
+    "column_name": "language_cd",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 26,
+    "column_name": "marketname",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N",
+    "is_partition": "2"
+  },
+  {
+    "column_order": 27,
+    "column_name": "region",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N",
+    "is_partition": "1"
+  },
+  {
+    "column_order": 28,
+    "column_name": "speaker_ind",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 29,
+    "column_name": "rx_ee_ind",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 30,
+    "column_name": "processed_date",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "timestamp",
+    "description": ,
+    "is_primary": "N"
+  }
+]
+table_properties:
+time_stamp: {D_ACCOUNT : SYSTEM_MOD_TS}
+format: 'DELTA'
+comment: 'System Log Table'
+location: '{base_path}UDP_SYSTEM/'

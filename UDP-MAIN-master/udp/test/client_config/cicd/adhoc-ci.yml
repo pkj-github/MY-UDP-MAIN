@@ -1,0 +1,72 @@
+trigger: none
+
+parameters:
+- name: udp_version
+  displayName: UDP Version
+  type: string
+
+- name: tag
+  displayName: Github Tag
+  type: string
+
+- name: app_name
+  displayName: App Name
+  type: string
+
+- name: mode
+  displayName: Environment
+  type: string
+  values:
+  - DEV
+  - UAT
+  - PROD
+
+- name: task_group
+  displayName: Task Group
+  type: string
+
+- name: adhoc_task_names
+  displayName: Adhoc Task Names
+  type: string    
+
+- name: email_notifications
+  displayName: Email Notification
+  type: string
+
+- name: custom_props
+  displayName: Custom Property
+  type: string  
+  default: None
+
+- name: deployment_type
+  displayName: Deployment Type
+  type: string
+  values:
+    - ALL
+    - ADHOC-JOB-DEPLOY
+    - ADHOC-JOB-RUN
+
+- name: cluster_name
+  displayName: Cluster Name
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+
+stages:
+  - template: client/client-adhoc-cd-pipeline.yml@devOps
+    parameters:
+      udp_version: ${{ parameters.udp_version }}
+      mode: ${{ parameters.mode }}
+      app_name: ${{ parameters.app_name }}
+      deployment_type: ${{ parameters.deployment_type }}
+      task_group: ${{ parameters.task_group }}
+      adhoc_task_names: ${{ parameters.adhoc_task_names }}
+      email_notifications: ${{ parameters.email_notifications }}
+      custom_props: ${{ parameters.custom_props }}
+      cluster_name: ${{ parameters.cluster_name }}  

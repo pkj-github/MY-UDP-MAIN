@@ -1,0 +1,122 @@
+# Global Configuration YAML file
+# REF:
+# CSV Properties: https://spark.apache.org/docs/latest/sql-data-sources-csv.html
+
+# Spark Globals
+spark.conf:
+  spark.databricks.delta.formatCheck.enabled: false
+
+# Global File Formats
+file.formats:
+  delta:
+    reader:
+      format: delta
+      header: true
+    writer:
+      format: delta
+      header: true
+
+  csv:
+    reader:
+      format: csv
+      header: true
+
+  psv:
+    reader:
+      format: csv
+      header: true
+      delimiter: "|"
+
+system.properties:
+  tags:
+    app_name : "CDM"
+
+source.paths:
+  # UNITY CATALOG SOURCE PATH CONFIGURATION 
+  #global_gen2_curated: "abfss://data@{storage_stg_udp_01}.dfs.core.windows.net/prod/gen2/curated/Global/Activity/"
+  #curated_mocanalytics_adobeanalytics: "abfss://data@{storage_stg_udp_01}.dfs.core.windows.net/prod/gen2/curated/Global/MOCAnalytics/AdobeAnalytics"
+  #curated_mocanalytics_veevapromomat: "abfss://data@{storage_stg_udp_02}.dfs.core.windows.net/prod/gen2/curated/Global/MOCAnalytics/VeevaPromomat"
+
+  global_gen2_curated: "/mnt/data/prod/gen2/curated/Global/Activity/"
+  curated_mocanalytics_adobeanalytics: "/mnt/data/prod/gen2/curated/Global/MOCAnalytics/AdobeAnalytics"
+  curated_mocanalytics_veevapromomat: "/mnt/data/prod/gen2/curated/Global/MOCAnalytics/VeevaPromomat"
+  curated_qualtrics_eqm: "/FileStore/UDP/DEMO/SOURCE_DATA/"
+
+  # OLD SOURCE PATH CONFIGURATION 
+  enriched_ddcx_crosswalk: "/FileStore/UDP/enriched/"
+  h_config_ddcx_country_brand: "/FileStore/UDP/mapping_files/"
+
+global.properties:
+  uc_enabled: false
+  # UNITY CATALOG SOURCE PATH CONFIGURATION 
+  #base_path: 'abfss://FileStore@{tgt_stog_acc}.dfs.core.windows.net/UDP/DEMO/{app_name}/'
+
+  # OLD SOURCE PATH CONFIGURATION 
+  base_path: '/FileStore/UDP/DEMO/{app_name}/'
+  app_path: /Workspace/Shared/udp/products/{app_name}/{mode}
+  udp_wheel_file_path: /Workspace/Shared/udp
+  autoqc_wheel_file_path: /Workspace/Shared/udp/autoqc/1.3.8
+  datadrift_wheel_file_path: /Workspace/Shared/udp/datadrift
+  api_wheel_file_path: /Workspace/Shared/udp/api
+  mlops_wheel_file_path: /Workspace/Shared/udp/mlops
+  etl_notebook_path: /Workspace/Shared/udp/{version}/notebooks/RUN-ETL
+  log_notebook_path: /Workspace/Shared/udp/{version}/notebooks/REFRESH-LOGS
+  email_notebook_path: /Workspace/Shared/udp/{version}/notebooks/EMAIL-SUMMARY
+  graceful_job_exit: true
+  job_cluster_config:
+    spark_version: "15.4.x-scala2.12"
+    node_type_id: Standard_E4ds_v4
+    driver_node_type_id: Standard_E4ds_v4
+    autoscale:
+      min_workers: 1
+      max_workers: 4
+  app_wheel_name: cdm-2.1.4-py3-none-any.whl
+
+email.properties:
+  to: "anuj.8.shishu@gsk.com"
+  from: noreply-UDP@gsk.com
+  webhook_url: "https://s1events.azure-automation.net/webhooks?token="
+  max_retries: 2
+  min_retry_interval_millis: 120000
+  retry_on_timeout: true
+
+databricks.conf:
+  db_runtime: 15.4
+  profile: DEFAULT
+  webhook_tkn_key: "UDP-WEBHOOK-URL-TOKEN"
+
+DEV:
+  adb_scope : "SecrScp_databricks-gsk3wk-premium"
+  multi_env: false
+
+  tgt_details:
+    tgt_catalog: rx_devtest_dev
+    tgt_stog_acc: gsk3wk2fsdev
+
+  storage_accounts:
+    storage_stg_udp_01: gsk3wk2fsdev
+    storage_stg_udp_02: gsk3wk21
+
+UAT:
+  adb_scope : "SecrScp_databricks-gsk3wk-premium"
+  multi_env: false
+
+  tgt_details:
+    tgt_catalog: rx_devtest_uat
+    tgt_stog_acc: gsk3wk2fsuat
+
+  storage_accounts:
+    storage_stg_udp_01: gsk3wk2fsuat
+    storage_stg_udp_02: gsk3wk22
+
+PROD:
+  adb_scope : "SecrScp_databricks-gsk3wk-premium"
+  multi_env: false
+
+  tgt_details:
+    tgt_catalog: rx_devtest_prd
+    tgt_stog_acc: gsk3wk2fsprd
+
+  storage_accounts:
+    storage_stg_udp_01: gsk3wk2fsprd
+    storage_stg_udp_02: gsk3wk23

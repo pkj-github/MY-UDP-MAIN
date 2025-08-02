@@ -1,0 +1,5 @@
+pyyaml==6.0.2
+pytest==7.2.2
+requests==2.32.4
+pylint==3.2.7
+ipython==8.10.0

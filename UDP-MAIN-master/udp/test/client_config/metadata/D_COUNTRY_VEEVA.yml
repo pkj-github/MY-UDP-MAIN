@@ -1,0 +1,171 @@
+schema:
+  [
+    {
+      "column_order": 1,
+      "column_name": "country_id",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "int",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 2,
+      "column_name": "country_code",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 3,
+      "column_name": "instance_id",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "int",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 4,
+      "column_name": "batch_id",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "decimal(15,0)",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 5,
+      "column_name": "source_country_aid",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "Y"
+    },
+    {
+      "column_order": 6,
+      "column_name": "country_name",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 7,
+      "column_name": "record_type",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 8,
+      "column_name": "currency_iso_code",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 9,
+      "column_name": "rx_market_name",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 10,
+      "column_name": "rx_gsk_inscope_ind",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 11,
+      "column_name": "rx_source_country",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 12,
+      "column_name": "rx_target_country",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 13,
+      "column_name": "deleted_ind",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 14,
+      "column_name": "region",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N",
+      "is_partition": 1
+    },
+    {
+      "column_order": 15,
+      "column_name": "orgunit",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 16,
+      "column_name": "businessarea",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 17,
+      "column_name": "marketname",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N",
+      "is_partition": 2
+    },
+    {
+      "column_order": 18,
+      "column_name": "processed_date",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "timestamp",
+      "description": ,
+      "is_primary": "N"
+    }
+  ]
+table_properties:
+format: 'DELTA'
+comment: 'System Log Table'
+location: '{base_path}UDP_SYSTEM/'

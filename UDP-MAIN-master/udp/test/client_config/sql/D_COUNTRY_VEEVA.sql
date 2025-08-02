@@ -1,0 +1,20 @@
+SELECT
+  country_id,
+  country_code,
+  instance_id,
+  batch_id,
+  source_country_aid,
+  case when country_name='Viet Nam' then 'Vietnam' else country_name end as country_name,
+  record_type,
+  currency_iso_code,
+  rx_market_name,
+  rx_gsk_inscope_ind,
+  rx_source_country,
+  rx_target_country,
+  deleted_ind,
+  region,
+  orgunit,
+  businessarea,
+  marketname
+FROM
+  D_COUNTRY

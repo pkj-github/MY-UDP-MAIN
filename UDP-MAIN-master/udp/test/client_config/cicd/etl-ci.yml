@@ -1,0 +1,67 @@
+trigger: none
+
+parameters:
+- name: udp_version
+  displayName: UDP Version
+  type: string
+
+- name: tag
+  displayName: Github Tag
+  type: string
+
+- name: mode
+  displayName: Environment
+  type: string
+  values:
+  - DEV
+  - UAT
+  - PROD
+
+- name: job
+  displayName: Job Name
+  type: string
+
+- name: all_deploy_flag
+  displayName: All Deploy Flag
+  type: boolean
+
+- name: deployment_type
+  displayName: Deployment Type
+  type: string
+  values:
+    - ALL
+    - APP-DEPLOY
+    - JOB-DEPLOY
+    - FILES-DEPLOY
+
+- name: app_name
+  displayName: App Name
+  type: string
+
+- name: cluster_name
+  displayName: Cluster Name
+  type: string
+
+- name: table_select
+  displayName: Table Name
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/tags/${{ parameters.tag }}'
+
+stages:
+  - template: client/client-cd-pipeline.yml@devOps
+    parameters:
+      udp_version: ${{ parameters.udp_version }}
+      mode: ${{ parameters.mode }}
+      app_name: ${{ parameters.app_name }}
+      job: ${{ parameters.job }}
+      deployment_type: ${{ parameters.deployment_type }}
+      all_deploy_flag: ${{parameters.all_deploy_flag}}
+      cluster_name: ${{ parameters.cluster_name }}
+      table_select: ${{ parameters.table_select }}

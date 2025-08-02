@@ -1,0 +1,53 @@
+schema:
+  [
+    {
+      "column_order": 1,
+      "column_name": "field_name",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "Y"
+    },
+    {
+      "column_order": 2,
+      "column_name": "field_label",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 3,
+      "column_name": "region",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N",
+      "is_partition": 1
+    },
+    {
+      "column_order": 4,
+      "column_name": "actual_field",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    },
+    {
+      "column_order": 5,
+      "column_name": "indicator",
+      "action": ,
+      "dependent_column": ,
+      "data_type": "string",
+      "description": ,
+      "is_primary": "N"
+    }
+  ]
+table_properties:
+format: 'DELTA'
+comment: 'System Log Table'
+location: '{base_path}UDP_SYSTEM/'

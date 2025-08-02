@@ -1,0 +1,414 @@
+SYS_DEPLOY_SUMMARY:
+   schema: [
+    {column_name: "runId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: "Deployment Run ID"},
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 2, description: "Date of deployment"},
+    {column_name: "deployDescription", data_type: "STRING", action: ,
+     dependent_column: , column_order: 3, description: "Deployment description"},
+    {column_name: "appTableDeployed", data_type: "STRING", action: ,
+     dependent_column: , column_order: 4,description: "Indicator for Client Tables deployment"},
+    {column_name: "sysTableDeployed", data_type: "STRING", action: ,
+     dependent_column: "numberOfAffectedTables", column_order: 5, description: "Indicator for Main Tables deployed"},
+    {column_name: "numberOfAffectedTables", data_type: "INT", action: ,
+     dependent_column: , column_order: 6, description: "Total number of tables deployed"},
+    {column_name: "startTime", data_type: "TIMESTAMP", action: ,
+     dependent_column: , column_order: 7, description: "Deployment start time"},
+    {column_name: "endTime", data_type: "TIMESTAMP", action: ,
+     dependent_column: , column_order: 8, description: "Deployment end time"},
+    {column_name: "status", data_type: "STRING", action: ,
+     dependent_column: , column_order: 9, description: "Deployment status"},
+    {column_name: "errorMsg", data_type: "STRING", action: ,
+     dependent_column: , column_order: 10, description: "Deployment failure message"},
+    {column_name: "createdBy", data_type: "STRING", action: ,
+     dependent_column: , column_order: 11, description: "User who initiated the Deployment"},
+    {column_name: "createdDate", data_type: "DATE", action: ,
+     dependent_column: , column_order: 12, description: "Deployment creation date"},
+    {column_name: "appName", data_type: "STRING", action: ,
+     dependent_column: , column_order: 13, description: "Client Project Name"}
+    ]
+   table_properties:
+   partition_by: []
+   primary: ['runId']
+   format: 'DELTA'
+   comment: 'System Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+SYS_DEPLOY_DETAILS:
+   schema: [
+    {column_name: "runId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: "Deployment Run ID"},
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 2, description: "Deployment run date"},
+    {column_name: "version", data_type: "INT", action: , dependent_column: ,
+     column_order: 3, description: "Table version due to UDP changes"},
+    {column_name: "tableName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 4, description: "Table name"},
+    {column_name: "tableType", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: "Table type"},
+    {column_name: "tableStatus", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: "Table active status"},
+    {column_name: "numberOfAffectedColumns", data_type: "INT", action: , dependent_column: ,
+     column_order: 7, description: "Columns changed in the table"},
+    {column_name: "startTime", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 8, description: "Deployment start time"},
+    {column_name: "endTime", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 9, description: "Deployment end time"},
+    {column_name: "status", data_type: "STRING", action: , dependent_column: ,
+     column_order: 10, description: "Table deployment status"},
+    {column_name: "errorMsg", data_type: "STRING", action: , dependent_column: ,
+     column_order: 11, description: "Deployment error"},
+    {column_name: "createdBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 12, description: "Table created by user"},
+    {column_name: "createdDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 13, description: "Table creation date"},
+    {column_name: "modifiedBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 14, description: "Table modified by user"},
+    {column_name: "modifiedDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 15, description: "Table modified date"},
+    {column_name: "primaryKey", data_type: "STRING", action: , dependent_column: ,
+     column_order: 16, description: "Primary key of Table"},
+    {column_name: "partitionBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 17, description: "Partition columns of Table"},
+    {column_name: "tblProperties", data_type: "STRING", action: , dependent_column: ,
+     column_order: 18, description: "Table properties defined in UDP"},
+    {column_name: "targetCatalog", data_type: "STRING", action: , dependent_column: ,
+     column_order: 19, description: "Table Catalog"},
+    {column_name: "targetSchema", data_type: "STRING", action: , dependent_column: ,
+     column_order: 20, description: "Table Schema"},
+    {column_name: "attributeKey", data_type: "STRING", action: , dependent_column: ,
+     column_order: 21, description: "Attribute Indicator"},  
+    ]
+   table_properties:
+   partition_by: []
+   primary: []
+   format: 'DELTA'
+   comment: 'System Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+SYS_DEPLOY_COLUMNS:
+   schema: [
+    {column_name: "runId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: "Deployment run id"},
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 2, description: "Deployment run date"},
+    {column_name: "columnName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 4, description: "Column name"},
+    {column_name: "tableName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: "Table in which the column exists"},
+    {column_name: "columnOrder", data_type: "INT", action: , dependent_column: ,
+     column_order: 3, description: "column order in table"},
+    {column_name: "columnType", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: "Column data type"},
+    {column_name: "columnStatus", data_type: "STRING", action: , dependent_column: "status",
+     column_order: 9, description: "Column active status"},
+    {column_name: "createdBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 11, description: "User who created the column"},
+    {column_name: "createdDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 12, description: "Column creation date"},
+    {column_name: "modifiedBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 13, description: "User who modified the column"},
+    {column_name: "modifiedDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 14, description: "Column modification date"},
+    {column_name: "columnDescription", data_type: "STRING", action: , dependent_column: ,
+     column_order: 15, description: "Column description"}
+    ]
+   table_properties:
+   partition_by: []
+   primary: []
+   format: 'DELTA'
+   comment: 'System Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+JOB_DEPLOYMENT_METADATA:
+   schema: [
+      {column_name: "appName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 1, description: },
+      {column_name: "mode", data_type: "STRING", action: , dependent_column: ,
+       column_order: 2, description: },
+      {column_name: "jobName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 3, description: },
+      {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+       column_order: 4, description: },
+      {column_name: "taskGroup", data_type: "STRING", action: , dependent_column: ,
+       column_order: 5, description: },
+      {column_name: "statusMessage", data_type: "STRING", action: , dependent_column: ,
+       column_order: 6, description: },
+      {column_name: "deploymentJson", data_type: "STRING", action: , dependent_column: ,
+       column_order: 7, description: },
+      {column_name: "additionalInfo", data_type: "STRING", action: , dependent_column: ,
+       column_order: 8, description: },
+      {column_name: "activeFlag", data_type: "STRING", action: , dependent_column: ,
+       column_order: 9, description: },
+      {column_name: "createdBy", data_type: "STRING", action: , dependent_column: ,
+       column_order: 10, description: },
+      {column_name: "createdDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+       column_order: 11, description: },
+      {column_name: "modifiedDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+       column_order: 12, description: },
+      {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+       column_order: 13, description: }
+    ]
+   table_properties:
+   partition_by: [appName,jobName]
+   primary: ['appName','jobName','jobId']
+   format: 'DELTA'
+   comment: 'Job deployment metadata Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+JOB_DEPLOYMENT_STATUS:
+   schema: [
+      {column_name: "appName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 1, description: },
+      {column_name: "mode", data_type: "STRING", action: , dependent_column: ,
+       column_order: 2, description: },
+      {column_name: "jobName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 3, description: },
+      {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+       column_order: 4, description: },
+      {column_name: "taskGroup", data_type: "STRING", action: , dependent_column: ,
+       column_order: 5, description: },
+      {column_name: "runTime", data_type: "STRING", action: , dependent_column: ,
+       column_order: 6, description: },
+      {column_name: "status", data_type: "STRING", action: , dependent_column: ,
+       column_order: 7, description: },
+      {column_name: "statusMessage", data_type: "STRING", action: , dependent_column: ,
+       column_order: 8, description: },
+      {column_name: "createdBy", data_type: "STRING", action: , dependent_column: ,
+       column_order: 9, description: },
+      {column_name: "createdDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+       column_order: 10, description: },
+      {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+       column_order: 11, description: }
+    ]
+   table_properties:
+   partition_by: [appName,jobName]
+   primary: ['']
+   format: 'DELTA'
+   comment: 'Job deployment status Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+JOB_RUNNER_STATUS:
+   schema: [
+      {column_name: "appName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 1, description: },
+      {column_name: "mode", data_type: "STRING", action: , dependent_column: ,
+       column_order: 2, description: },
+      {column_name: "jobName", data_type: "STRING", action: , dependent_column: ,
+       column_order: 3, description: },
+      {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+       column_order: 4, description: },
+      {column_name: "runId", data_type: "STRING", action: , dependent_column: ,
+       column_order: 5, description: },
+      {column_name: "runTime", data_type: "STRING", action: , dependent_column: ,
+       column_order: 6, description: },
+      {column_name: "status", data_type: "STRING", action: , dependent_column: ,
+       column_order: 7, description: },
+      {column_name: "statusMessage", data_type: "STRING", action: , dependent_column: ,
+       column_order: 8, description: },
+      {column_name: "createdBy", data_type: "STRING", action: , dependent_column: ,
+       column_order: 9, description: },
+      {column_name: "createdDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+       column_order: 10, description: }
+    ]
+   table_properties:
+   partition_by: [appName,jobName]
+   primary: ['']
+   format: 'DELTA'
+   comment: 'Job runner status Log Table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+ETL_LOG_TMP:
+   schema: [
+    {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: },
+    {column_name: "jobRunId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 2, description: },
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 3, description: },
+    {column_name: "jobTriggerType", data_type: "STRING", action: , dependent_column: ,
+     column_order: 4, description: },
+    {column_name: "jobTriggerTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: },
+    {column_name: "taskRunId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: },
+    {column_name: "taskName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 7, description: },
+    {column_name: "taskGroup", data_type: "STRING", action: , dependent_column: ,
+     column_order: 8, description: },
+    {column_name: "taskStartTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 9, description: },
+    {column_name: "taskEndTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 10, description: },
+    {column_name: "stage", data_type: "STRING", action: , dependent_column: ,
+     column_order: 11, description: },
+    {column_name: "failureReason", data_type: "STRING", action: , dependent_column: ,
+     column_order: 12, description: },
+    {column_name: "traceback", data_type: "STRING", action: , dependent_column: ,
+     column_order: 13, description: },
+    {column_name: "details", data_type: "STRING", action: , dependent_column: ,
+     column_order: 14, description: },
+    {column_name: "taskStatus", data_type: "STRING", action: , dependent_column: ,
+     column_order: 15, description: }
+    ]
+   table_properties:
+   partition_by: [jobId,jobRunId,taskName]
+   primary: ['jobId','jobRunId','runDate','taskRunId']
+   format: 'DELTA'
+   comment: 'Job deployment metadata temp log table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+ETL_LOG:
+   schema: [
+    {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: },
+    {column_name: "jobRunId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 2, description: },
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 3, description: },
+    {column_name: "jobTriggerType", data_type: "STRING", action: , dependent_column: ,
+     column_order: 4, description: },
+    {column_name: "jobTriggerTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: },
+    {column_name: "taskRunId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: },
+    {column_name: "taskName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 7, description: },
+    {column_name: "taskGroup", data_type: "STRING", action: , dependent_column: ,
+     column_order: 8, description: },
+    {column_name: "taskStartTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 9, description: },
+    {column_name: "taskEndTime", data_type: "STRING", action: , dependent_column: ,
+     column_order: 10, description: },
+    {column_name: "stage", data_type: "STRING", action: , dependent_column: ,
+     column_order: 11, description: },
+    {column_name: "failureReason", data_type: "STRING", action: , dependent_column: ,
+     column_order: 12, description: },
+    {column_name: "traceback", data_type: "STRING", action: , dependent_column: ,
+     column_order: 13, description: },
+    {column_name: "details", data_type: "STRING", action: , dependent_column: ,
+     column_order: 14, description: },
+    {column_name: "taskStatus", data_type: "STRING", action: , dependent_column: ,
+     column_order: 15, description: },
+    {column_name: "createdDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 16, description: },
+    {column_name: "modifiedDate", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 17, description: }
+    ]
+   table_properties:
+   partition_by: [jobId,jobRunId,taskName]
+   primary: ['jobId','jobRunId','runDate','taskRunId']
+   format: 'DELTA'
+   comment: 'Job deployment metadata log table'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+APP_WATERMARK_TBL:
+   schema: [
+    {column_name: "jobName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 1, description: },
+    {column_name: "jobId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 2, description: },
+    {column_name: "targetTblName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 3, description: },
+    {column_name: "srcTblName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 4, description: },
+    {column_name: "lastProcessedDate", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: },
+    {column_name: "runDate", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: },
+    {column_name: "updatedBy", data_type: "STRING", action: , dependent_column: ,
+     column_order: 7, description: }
+    ]
+   table_properties:
+   partition_by: [jobId,targetTblName,srcTblName]
+   primary: ['jobName','jobId','targetTblName','srcTblName']
+   format: 'DELTA'
+   comment: 'APP WATERMARK TABLE FOR INCREMENTAL PROCESSING'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+DELTA_SOURCE_METADATA:
+   schema: [
+    {column_name: "target", data_type: "STRING", action: , dependent_column: "",
+     column_order: 1, description: "target column edited"},
+    {column_name: "source", data_type: "STRING", action: , dependent_column: ,
+     column_order: 2, description: },
+    {column_name: "sourceTimestamp", data_type: "STRING", action: , dependent_column: ,
+     column_order: 3, description: }
+    ]
+   table_properties:
+   partition_by: []
+   primary: ['target','source']
+   format: 'DELTA'
+   comment: 'SOURCE METADATA FOR INCREMENTAL PROCESSING WITH TIMESTAMP COLUMN'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"
+
+QC_RESULTS:
+   schema: [
+    {column_name: "jobId", data_type: "STRING", action: , dependent_column: "",
+     column_order: 1, description: },
+    {column_name: "jobRunId", data_type: "STRING", action: , dependent_column: ,
+     column_order: 2, description: },
+    {column_name: "taskStartTime", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 3, description: },
+    {column_name: "taskEndTime", data_type: "TIMESTAMP", action: , dependent_column: ,
+     column_order: 4, description: },
+    {column_name: "appName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 5, description: },
+    {column_name: "name", data_type: "STRING", action: , dependent_column: ,
+     column_order: 6, description: },
+    {column_name: "jobProps", data_type: "MAP<STRING,STRING>", action: , dependent_column: ,
+     column_order: 7, description: },
+    {column_name: "taskGroup", data_type: "STRING", action: , dependent_column: ,
+     column_order: 8, description: },
+    {column_name: "taskName", data_type: "STRING", action: , dependent_column: ,
+     column_order: 9, description: },
+    {column_name: "expectedResult", data_type: "STRING", action: , dependent_column: ,
+     column_order: 10, description: },
+    {column_name: "actualResult", data_type: "STRING", action: , dependent_column: ,
+     column_order: 11, description: },
+    {column_name: "validationType", data_type: "STRING", action: , dependent_column: ,
+     column_order: 12, description: },
+    {column_name: "status", data_type: "STRING", action: , dependent_column: ,
+     column_order: 13, description: },
+    {column_name: "runDate", data_type: "DATE", action: , dependent_column: ,
+     column_order: 14, description: }
+    ]
+   table_properties:
+   partition_by: [jobId,jobRunId,validationType,taskName]
+   primary: []
+   format: 'DELTA'
+   comment: 'QC TABLE FOR STORING VALIDATION RESULTS'
+   location: '{base_path}UDP_SYSTEM/'
+   modified_by: "noreply-UDP@gsk.com"
+   created_by: "noreply-UDP@gsk.com"
+   deployment_description: "Initial Deployment"

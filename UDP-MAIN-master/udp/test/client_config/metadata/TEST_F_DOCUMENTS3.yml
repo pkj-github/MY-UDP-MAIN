@@ -1,0 +1,576 @@
+schema: [
+  {
+    "column_order": 1,
+    "column_name": "approved_for_use_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 2,
+    "column_name": "branding_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 3,
+    "column_name": "campaign_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 4,
+    "column_name": "channel_email_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 5,
+    "column_name": "channel_mobile_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 6,
+    "column_name": "created_by",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 7,
+    "column_name": "created_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 8,
+    "column_name": "created_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 9,
+    "column_name": "document_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 10,
+    "column_name": "document_type_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 11,
+    "column_name": "expiration_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 12,
+    "column_name": "file_created_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 13,
+    "column_name": "file_created_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 14,
+    "column_name": "franchise_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 15,
+    "column_name": "modified_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 16,
+    "column_name": "modified_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 17,
+    "column_name": "document_status_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 18,
+    "column_name": "therapy_area_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 19,
+    "column_name": "version_created_by",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 20,
+    "column_name": "version_modified_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 21,
+    "column_name": "version_modified_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 22,
+    "column_name": "major_version_number",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "int",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 23,
+    "column_name": "minor_version_number",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "int",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 24,
+    "column_name": "document_number",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 25,
+    "column_name": "document_version",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 26,
+    "column_name": "isdeleted",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 27,
+    "column_name": "source_document_aid",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 28,
+    "column_name": "legacy_document_number",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 29,
+    "column_name": "co_created",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 30,
+    "column_name": "component_type",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 31,
+    "column_name": "content_purpose",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 32,
+    "column_name": "creative_agency",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 33,
+    "column_name": "creative_agency_other",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 34,
+    "column_name": "document_creation_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 35,
+    "column_name": "document_creation_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 36,
+    "column_name": "language",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 37,
+    "column_name": "material_type_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 38,
+    "column_name": "number_of_component_assets",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 39,
+    "column_name": "production_agency",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 40,
+    "column_name": "production_agency_other",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 41,
+    "column_name": "intended_use",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 42,
+    "column_name": "legacy_approved",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 43,
+    "column_name": "key_content",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 44,
+    "column_name": "key_content_exception_indicator",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 45,
+    "column_name": "content_localization_permission",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 46,
+    "column_name": "approved_for_distribution_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 47,
+    "column_name": "approved_for_production_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 48,
+    "column_name": "expected_document_list_item_aid",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 49,
+    "column_name": "planned_for_loc_delivery_date",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 50,
+    "column_name": "replanned_for_loc_delivery_date",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 51,
+    "column_name": "expected_document_list_item_completion_status",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 52,
+    "column_name": "linked_reference_url",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 53,
+    "column_name": "version_linked_reference_url",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 54,
+    "column_name": "material_linked_indicator",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 55,
+    "column_name": "initial_inreview_date_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 56,
+    "column_name": "initial_inreview_time_id",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 57,
+    "column_name": "disease_state",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 58,
+    "column_name": "country",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "Y"
+  },
+  {
+    "column_order": 59,
+    "column_name": "marketname",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N",
+    "is_partition": "2"
+  },
+  {
+    "column_order": 60,
+    "column_name": "orgunit",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 61,
+    "column_name": "businessarea",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N"
+  },
+  {
+    "column_order": 62,
+    "column_name": "region",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "string",
+    "description": ,
+    "is_primary": "N",
+    "is_partition": "1"
+  },
+  {
+    "column_order": 63,
+    "column_name": "processed_date",
+    "action": ,
+    "dependent_column": ,
+    "data_type": "timestamp",
+    "description": ,
+    "is_primary": "N"
+  }
+]
+table_properties:
+time_stamp: {f_documents : MODIFIED_DATE_ID}
+format: 'DELTA'
+comment: 'System Log Table'
+location: '{base_path}UDP_SYSTEM/'

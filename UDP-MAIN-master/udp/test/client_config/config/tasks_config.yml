@@ -1,0 +1,144 @@
+REGION-INGESTION:
+  - task_name: CDM-REGION-INGESTION-DEU-JOB
+    task_props:
+      task_type: run_job_task
+    is_active: true
+
+  - task_name: CDM-REGION-INGESTION-BRA-JOB
+    task_props:
+      task_type: run_job_task
+      depends_on:
+        - CDM-REGION-INGESTION-DEU-JOB
+    is_active: true
+
+TABLE-OPTIMIZE-TASK:
+ - task_name: OPTIMIZE-TABLE
+   api: PYTHON
+   script_path: ""
+   target_format: delta
+   task_props:
+    task_type: notebook_task
+    etl_notebook_path: /Workspace/Shared/udp/{version}/notebooks/TABLE-OPTIMIZE
+   is_active: true
+
+CDM-QC-TASKS:
+ - task_name: QC-VALIDATION
+   api: PYTHON
+   script_path: ""
+   task_props:
+    task_type: notebook_task
+    etl_notebook_path: "{autoqc_wheel_file_path}/notebooks/RUN-QC-VALIDATION"
+   is_active: true
+
+ - task_name: QC-EMAIL-SUMMARY
+   api: PYTHON
+   script_path: ""
+   task_props:
+     task_type: notebook_task
+     etl_notebook_path: "{autoqc_wheel_file_path}/notebooks/RUN-QC-EMAIL"
+     depends_on:
+       - QC-VALIDATION
+   is_active: true
+
+
+CDM-REGION-PORTAL-INGESTION:
+ - task_name: D-SURVEY
+   target_table_name: D_SURVEY
+   api: PYTHON
+   source_tables:
+    "{curated_qualtrics_eqm}": {csv: [D_SURVEY]}
+   script_path: ""
+   target_format: delta
+   load_type: overwrite
+   task_props:
+    task_type: notebook_task
+    etl_notebook_path: "{app_path}/notebooks/RUN-PYT-ETL"
+   is_active: true
+
+ - task_name: D-COUNTRY-VEEVA
+   target_table_name: D_COUNTRY_VEEVA
+   api: SQL
+   source_tables:
+    "{global_gen2_curated}": {delta: [D_COUNTRY]}
+   source_filter:
+     D_COUNTRY:
+      REGION: "{GPRM_REGION}"
+      MarketName: "{GPRM_MARKET}"
+   script_path: "{root}/sql/D_COUNTRY_VEEVA.sql"
+   target_format: delta
+   load_type: overwrite
+   task_props:
+    task_type: notebook_task
+    max_retries: 2
+   partition_by:
+    region: "{GPRM_REGION}"
+    marketname: "{GPRM_MARKET}"
+   is_active: true
+
+ - task_name: D-COUNTRY-ADOBE
+   target_table_name: D_COUNTRY_ADOBE
+   api: SQL
+   source_tables:
+    "{curated_mocanalytics_adobeanalytics}": {delta: [d_country]}
+   source_filter:
+     d_country:
+      COUNTRY_ALPHA3_CODE: "{GPRM_MARKET}"
+   script_path: "{root}/sql/D_COUNTRY_ADOBE.sql"
+   target_format: delta
+   load_type: overwrite
+   query_filter:
+    Q_FLTR_REGION: "{GPRM_REGION}"
+    Q_FLTR_MARKET: "{GPRM_MARKET}"
+   task_props:
+    task_type: notebook_task
+    max_retries: 1
+    depends_on:
+      - D-COUNTRY-VEEVA
+   partition_by:
+    region: "{GPRM_REGION}"
+    marketname: "{GPRM_MARKET}"
+   is_active: true
+
+ - task_name: D-HCP-ALL
+   target_table_name: D_HCP_ALL
+   api: SQL
+   source_tables:
+    "{global_gen2_curated}": {delta: [D_ACCOUNT]}
+   source_filter:
+     D_ACCOUNT:
+      REGION: "{GPRM_REGION}"
+      MarketName: "{GPRM_MARKET}"
+   script_path: "{root}/sql/D_HCP_ALL.sql"
+   target_format: delta
+   load_type: overwrite
+   task_props:
+    task_type: notebook_task
+    max_retries: 2
+   partition_by:
+    region: "{GPRM_REGION}"
+    marketname: "{GPRM_MARKET}"
+   is_active: true
+
+ - task_name: F-DOCUMENTS
+   target_table_name: F_DOCUMENTS
+   api: SQL
+   source_tables:
+    "{curated_mocanalytics_veevapromomat}": {delta: [f_documents]}
+   source_filter:
+     f_documents:
+      MARKETNAME: "{GPRM_MARKET}"
+   script_path: "{root}/sql/F_DOCUMENTS.sql"
+   target_format: delta
+   load_type: overwrite
+   query_filter:
+    Q_FLTR_REGION: "{GPRM_REGION}"
+    Q_FLTR_MARKET: "{GPRM_MARKET}"
+   task_props:
+    task_type: notebook_task
+    max_retries: 1
+    depends_on:
+      - D-COUNTRY-VEEVA
+   partition_by:
+    region: "{GPRM_REGION}"
+    marketname: "{GPRM_MARKET}"
+   is_active: true

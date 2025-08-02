@@ -1,0 +1,47 @@
+trigger: none
+
+parameters:
+- name: udp_version
+  displayName: UDP Version
+  type: string
+
+- name: tag
+  displayName: Github Tag
+  type: string
+
+- name: mode
+  displayName: Environment
+  type: string
+  values:
+  - DEV
+  - UAT
+  - PROD
+
+- name: app_name
+  displayName: App Name
+  type: string
+
+- name: cluster_name
+  displayName: Cluster Name
+  type: string
+
+- name: table_select
+  displayName: Table Name
+  type: string
+
+resources:
+  repositories:
+    - repository: devOps
+      type: github
+      name: gsk-tech/UDP-DevOps
+      endpoint: Digital-Fuel-Platform
+      ref: 'refs/heads/feature-drop_tables'
+
+stages:
+  - template: client/client-del-table.yml@devOps
+    parameters:
+      udp_version: ${{ parameters.udp_version }}
+      mode: ${{ parameters.mode }}
+      app_name: ${{ parameters.app_name }}
+      cluster_name: ${{ parameters.cluster_name }}
+      table_select: ${{ parameters.table_select }}
